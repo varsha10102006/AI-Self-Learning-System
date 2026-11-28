@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+
+{% block title %}AI Self-Learning System — Home{% endblock %}
+
+{% block content %}
+
+<div class="hero">
+    <h1>🤖 AI Self-Learning System</h1>
+    <p class="subtitle">
+        Improve your learning through <strong>Prompt Engineering</strong>
+        and <strong>Generative AI</strong>
+    </p>
+    <p class="hero-description">
+        This system uses a structured prompt framework — with role, context,
+        task, format and feedback — to guide your independent study through
+        4 stages: <strong>Plan → Learn → Practice → Reflect</strong>.
+    </p>
+</div>
+
+<div class="flow-diagram">
+    <div class="flow-step">
+        <div class="flow-icon">📋</div>
+        <div class="flow-label">1. Study Plan</div>
+        <div class="flow-desc">AI creates personalized goals</div>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">
+        <div class="flow-icon">📝</div>
+        <div class="flow-label">2. Pre-Test</div>
+        <div class="flow-desc">Assess baseline knowledge</div>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">
+        <div class="flow-icon">📚</div>
+        <div class="flow-label">3. AI Learning</div>
+        <div class="flow-desc">Structured concept teaching</div>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">
+        <div class="flow-icon">✅</div>
+        <div class="flow-label">4. Post-Test</div>
+        <div class="flow-desc">Measure improvement</div>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">
+        <div class="flow-icon">🔄</div>
+        <div class="flow-label">5. Reflect</div>
+        <div class="flow-desc">Self-check & next steps</div>
+    </div>
+</div>
+
+<div class="form-card">
+    <h2>Start a New Learning Session</h2>
+
+    <form action="/start" method="POST">
+
+        <label for="student_name">👤 Student Name</label>
+        <input
+            type="text"
+            id="student_name"
+            name="student_name"
+            placeholder="Enter your full name"
+            maxlength="80"
+            required
+        >
+
+        <label for="topic">📖 Learning Topic</label>
+        <input
+            type="text"
+            id="topic"
+            name="topic"
+            placeholder="Example: Binary Search Trees, Photosynthesis, Water Cycle"
+            maxlength="150"
+            required
+        >
+
+        <button type="submit" class="btn btn-primary">
+            🚀 Start Learning
+        </button>
+
+    </form>
+</div>
+
+<div class="info-cards">
+    <div class="info-card">
+        <h3>📋 Module 1: Goal Planner</h3>
+        <p>
+            AI-generated study plan with learning goals,
+            prerequisites, and structured study sessions.
+        </p>
+    </div>
+    <div class="info-card">
+        <h3>📚 Module 2: Concept Explainer</h3>
+        <p>
+            Clear explanations with examples, analogies,
+            and "Think about this" active learning prompts.
+        </p>
+    </div>
+    <div class="info-card">
+        <h3>🧪 Module 3: Practice & Hints</h3>
+        <p>
+            Pre-test and post-test quizzes that test
+            understanding, not just memorization.
+        </p>
+    </div>
+    <div class="info-card">
+        <h3>🔄 Module 4: Reflection Coach</h3>
+        <p>
+            Personalized feedback on performance with
+            self-reflection questions and next steps.
+        </p>
+    </div>
+</div>
+
+{% endblock %}

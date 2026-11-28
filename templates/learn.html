@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}AI Learning — {{ session.topic }}{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <h1>📚 AI Learning Material</h1>
+    <p class="meta">
+        Student: <strong>{{ session.student_name }}</strong> |
+        Topic: <strong>{{ session.topic }}</strong>
+    </p>
+</div>
+
+<div class="module-badge">Module 2: Concept Explainer</div>
+
+<div class="content-card">
+    <div class="ai-content">
+        {{ content_html | safe }}
+    </div>
+</div>
+
+<div class="action-card">
+    <h3>Finished studying? Let's test your learning!</h3>
+    <p>
+        Take the <strong>Post-Test</strong> to measure how much you
+        improved after studying with the AI-generated content.
+    </p>
+
+    <form action="{{ url_for('start_post_test', session_id=session.id) }}"
+          method="POST">
+        <button type="submit" class="btn btn-success">
+            ✅ Start Post-Test
+        </button>
+    </form>
+</div>
+
+{% endblock %}

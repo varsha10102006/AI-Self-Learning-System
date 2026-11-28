@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}Study Plan — {{ session.topic }}{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <h1>📋 Your Study Plan</h1>
+    <p class="meta">
+        Student: <strong>{{ session.student_name }}</strong> |
+        Topic: <strong>{{ session.topic }}</strong>
+    </p>
+</div>
+
+<div class="module-badge">Module 1: Goal Planner</div>
+
+<div class="content-card">
+    <div class="ai-content">
+        {{ plan_html | safe }}
+    </div>
+</div>
+
+<div class="action-card">
+    <h3>Ready to test your current knowledge?</h3>
+    <p>
+        Before learning, let's see what you already know with a
+        quick <strong>Pre-Test</strong> (5 questions).
+    </p>
+    <a href="{{ url_for('show_quiz', session_id=session.id, test_type='pre') }}"
+       class="btn btn-primary">
+        📝 Take Pre-Test
+    </a>
+</div>
+
+{% endblock %}

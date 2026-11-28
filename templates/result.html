@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block title %}Results — {{ session.topic }}{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <h1>📊 Learning Performance Analysis</h1>
+    <p class="meta">
+        Student: <strong>{{ session.student_name }}</strong> |
+        Topic: <strong>{{ session.topic }}</strong>
+    </p>
+</div>
+
+<!-- Score Cards -->
+<div class="score-grid">
+
+    <div class="score-card score-pre">
+        <div class="score-label">📝 Pre-Test</div>
+        <div class="score-value">{{ pre.score }} / {{ pre.total }}</div>
+        <div class="score-percent">{{ "%.1f"|format(pre_percentage) }}%</div>
+    </div>
+
+    <div class="score-card score-post">
+        <div class="score-label">✅ Post-Test</div>
+        <div class="score-value">{{ post.score }} / {{ post.total }}</div>
+        <div class="score-percent">{{ "%.1f"|format(post_percentage) }}%</div>
+    </div>
+
+    <div class="score-card score-improvement {% if improvement >= 0 %}score-positive{% else %}score-negative{% endif %}">
+        <div class="score-label">📈 Improvement</div>
+        <div class="score-value">
+            {{ "%.1f"|format(improvement) }}
+        </div>
+        <div class="score-percent">percentage points</div>
+    </div>
+
+</div>
+
+<!-- Performance Graph -->
+<div class="graph-section">
+    <h2>Performance Comparison</h2>
+    <img
+        src="{{ url_for('static', filename=graph_file) }}"
+        alt="Pre-Test vs Post-Test Performance Graph"
+        class="graph-img"
+    >
+</div>
+
+<!-- Prompt Comparison Graph -->
+{% if comp_file %}
+<div class="graph-section">
+    <h2>Basic vs Engineered Prompt Effectiveness</h2>
+    <p class="graph-description">
+        This graph shows how structured prompt engineering
+        improves AI output quality compared to basic prompts.
+    </p>
+    <img
+        src="{{ url_for('static', filename=comp_file) }}"
+        alt="Basic vs Engineered Prompt Comparison"
+        class="graph-img"
+    >
+</div>
+{% endif %}
+
+<!-- Reflection (Module 4) -->
+<div class="module-badge">Module 4: Reflection Coach</div>
+
+<div class="content-card reflection-card">
+    <div class="ai-content">
+        {{ reflection_html | safe }}
+    </div>
+</div>
+
+<!-- Actions -->
+<div class="action-buttons">
+    <a href="{{ url_for('prompt_comparison', session_id=session.id) }}"
+       class="btn btn-secondary">
+        🔍 View Prompt Engineering Details
+    </a>
+
+    <a href="{{ url_for('home') }}" class="btn btn-primary">
+        📚 Learn Another Topic
+    </a>
+</div>
+
+{% endblock %}

@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+
+{% block title %}Prompt Engineering — {{ session.topic }}{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <h1>🔍 Prompt Engineering Comparison</h1>
+    <p class="meta">
+        Topic: <strong>{{ session.topic }}</strong> |
+        This page demonstrates why prompt engineering matters.
+    </p>
+</div>
+
+<!-- Basic vs Engineered Comparison -->
+<div class="comparison-section">
+
+    <h2>Basic Prompt vs Engineered Prompt</h2>
+
+    <div class="comparison-grid">
+
+        <div class="comparison-card comparison-basic">
+            <div class="comparison-header">
+                <span class="comparison-badge badge-basic">❌ Basic Prompt</span>
+            </div>
+            <div class="comparison-prompt">
+                <code>{{ basic_example.prompt }}</code>
+            </div>
+            <p class="comparison-desc">
+                {{ basic_example.description }}
+            </p>
+            <div class="comparison-problems">
+                <h4>Problems:</h4>
+                <ul>
+                    <li>No role or persona specified</li>
+                    <li>No structure or format requested</li>
+                    <li>Student gets a long, generic answer</li>
+                    <li>No practice questions or interaction</li>
+                    <li>Encourages copy-paste, not understanding</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="comparison-card comparison-engineered">
+            <div class="comparison-header">
+                <span class="comparison-badge badge-engineered">✅ Engineered Prompt</span>
+            </div>
+            <div class="comparison-prompt">
+                <code>{{ engineered_example.prompt }}</code>
+            </div>
+            <p class="comparison-desc">
+                {{ engineered_example.description }}
+            </p>
+            <div class="comparison-benefits">
+                <h4>Benefits:</h4>
+                <ul>
+                    <li>✅ Clear role (tutor)</li>
+                    <li>✅ Structured steps (explain → practice → check)</li>
+                    <li>✅ Personalized to student level</li>
+                    <li>✅ Active learning with practice questions</li>
+                    <li>✅ Feedback loop built in</li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- Prompt Framework -->
+<div class="framework-section">
+    <h2>Our Prompt Engineering Framework</h2>
+    <p>Every AI prompt in this system follows this structure:</p>
+
+    <div class="framework-grid">
+        <div class="framework-item">
+            <span class="fw-num">1</span>
+            <h4>Role</h4>
+            <p>Define who the AI should act as (tutor, coach, examiner)</p>
+        </div>
+        <div class="framework-item">
+            <span class="fw-num">2</span>
+            <h4>Context</h4>
+            <p>Provide student name, topic, and learning situation</p>
+        </div>
+        <div class="framework-item">
+            <span class="fw-num">3</span>
+            <h4>Task</h4>
+            <p>Specify exactly what the AI should produce, step by step</p>
+        </div>
+        <div class="framework-item">
+            <span class="fw-num">4</span>
+            <h4>Format</h4>
+            <p>Define output structure (headings, bullets, JSON, etc.)</p>
+        </div>
+        <div class="framework-item">
+            <span class="fw-num">5</span>
+            <h4>Feedback</h4>
+            <p>Include self-check questions and active learning elements</p>
+        </div>
+    </div>
+</div>
+
+<!-- Prompt Logs from This Session -->
+{% if logs %}
+<div class="logs-section">
+    <h2>Prompts Used in This Session</h2>
+
+    {% for log in logs %}
+    <div class="log-card">
+        <div class="log-header">
+            <span class="log-type">{{ log.prompt_type | replace('_', ' ') | title }}</span>
+            <span class="log-time">{{ log.created_at[:19] }}</span>
+        </div>
+        <div class="log-prompt">{{ log.prompt_text }}</div>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+<div class="action-buttons">
+    <a href="{{ url_for('result', session_id=session.id) }}"
+       class="btn btn-primary">
+        ← Back to Results
+    </a>
+</div>
+
+{% endblock %}

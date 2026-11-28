@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard — AI Self-Learning System{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <h1>📊 Learning Sessions Dashboard</h1>
+    <p class="subtitle">View all past learning sessions and their outcomes.</p>
+</div>
+
+{% if sessions %}
+
+<div class="table-responsive">
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Student</th>
+                <th>Topic</th>
+                <th>Pre-Test</th>
+                <th>Post-Test</th>
+                <th>Improvement</th>
+                <th>Date</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for s in sessions %}
+            <tr>
+                <td>{{ s.id }}</td>
+                <td>{{ s.student_name }}</td>
+                <td>{{ s.topic }}</td>
+                <td>
+                    {% if s.pre_score is not none %}
+                        {{ s.pre_score }}/{{ s.pre_total }}
+                        <span class="score-badge">
+                            {{ "%.0f"|format(s.pre_score / s.pre_total * 100) }}%
+                        </span>
+                    {% else %}
+                        <span class="text-muted">—</span>
+                    {% endif %}
+                </td>
+                <td>
+                    {% if s.post_score is not none %}
+                        {{ s.post_score }}/{{ s.post_total }}
+                        <span class="score-badge">
+                            {{ "%.0f"|format(s.post_score / s.post_total * 100) }}%
+                        </span>
+                    {% else %}
+                        <span class="text-muted">—</span>
+                    {% endif %}
+                </td>
+                <td>
+                    {% if s.pre_score is not none and s.post_score is not none %}
+                        {% set imp = (s.post_score / s.post_total - s.pre_score / s.pre_total) * 100 %}
+                        <span class="{% if imp >= 0 %}text-success{% else %}text-danger{% endif %}">
+                            {{ "%+.0f"|format(imp) }}%
+                        </span>
+                    {% else %}
+                        <span class="text-muted">—</span>
+                    {% endif %}
+                </td>
+                <td>{{ s.created_at[:10] if s.created_at else '—' }}</td>
+                <td>
+                    {% if s.post_score is not none %}
+                        <a href="{{ url_for('result', session_id=s.id) }}"
+                           class="btn btn-sm">View</a>
+                    {% else %}
+                        <span class="text-muted">In progress</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% else %}
+
+<div class="empty-state">
+    <p>📭 No learning sessions yet.</p>
+    <a href="{{ url_for('home') }}" class="btn btn-primary">
+        Start Your First Session
+    </a>
+</div>
+
+{% endif %}
+
+{% endblock %}
