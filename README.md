@@ -2,7 +2,7 @@
 
 ## Improving Autonomous Student Learning Through Prompt Engineering Using Generative AI
 
-> **Department of CSE – AI & Data Science | Sapthagiri NPS University**
+> **Department of CSE –  Data Science | Sapthagiri NPS University**
 
 ---
 
